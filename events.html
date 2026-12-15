@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Event Directory | UniLife Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>UniLife Companion</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="academics.html">CGPA & Marks</a></li>
+          <li><a href="attendance.html">Attendance</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="events.html" class="active">Events</a></li>
+          <li><a href="contact.html">Inquiry & Submit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container animate-fade-up">
+      <h1>🎉 Campus Live Event Directory</h1>
+      <p>Discover technical workshops, seminars, hackathons, and cultural/sports events. Search, filter, or RSVP in real time.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <!-- Search & Category Filter Bar -->
+    <div class="filter-bar animate-fade-up delay-1">
+      <div class="pill-group" id="categoryPills">
+        <button class="pill active" data-cat="All">All Events</button>
+        <button class="pill" data-cat="Technical">💻 Technical</button>
+        <button class="pill" data-cat="Workshop">🛠️ Workshop</button>
+        <button class="pill" data-cat="Cultural">🎭 Cultural</button>
+        <button class="pill" data-cat="Sports">⚽ Sports</button>
+        <button class="pill" data-cat="Saved">⭐ My RSVPs</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input type="search" id="eventSearch" placeholder="Search events, venues, clubs..." style="width: 260px;" />
+        <a href="contact.html#submit-event" class="btn btn-primary btn-sm">+ Submit Event</a>
+      </div>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="grid-3" id="eventsGrid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong>UniLife Companion</strong> — Campus Events Module</div>
+      <div class="footer-meta">RSVPs &amp; custom events saved in your browser</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

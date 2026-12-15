@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget & Expense Manager | UniLife Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>UniLife Companion</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="academics.html">CGPA & Marks</a></li>
+          <li><a href="attendance.html">Attendance</a></li>
+          <li><a href="budget.html" class="active">Budget</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Inquiry & Submit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container animate-fade-up">
+      <h1>💳 Student Budget &amp; Expense Manager</h1>
+      <p>Plan your monthly allowance, log daily campus expenses, and visualize spending across categories.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <!-- KPI Row -->
+    <div class="grid-4 animate-fade-up delay-1" style="margin-bottom: 28px;">
+      <div class="stat-card">
+        <span class="stat-label">Monthly Allowance</span>
+        <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
+          <span style="font-weight:700;">Rs.</span>
+          <input type="number" id="budgetLimitInput" min="500" step="500" style="font-weight:700; padding:6px 10px;" />
+        </div>
+        <span class="stat-sub">Editable monthly cap</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Spent</span>
+        <span class="stat-value" id="totalSpent">Rs. 0</span>
+        <div class="progress-track" style="margin-top:6px;">
+          <div class="progress-fill" id="budgetBar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Remaining Balance</span>
+        <span class="stat-value" id="remainingBalance">Rs. 0</span>
+        <span class="stat-sub" id="budgetStatusSub">Within budget</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Transactions</span>
+        <span class="stat-value" id="txCount">0</span>
+        <span class="stat-sub">Logged this month</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items: start; margin-bottom: 28px;">
+      <!-- Add Expense Form -->
+      <div class="card animate-fade-up delay-2">
+        <div class="card-header">
+          <h2 class="card-title">➕ Log Expense</h2>
+        </div>
+        <form id="expenseForm" novalidate>
+          <div class="form-group">
+            <label for="expTitle">Description</label>
+            <input type="text" id="expTitle" placeholder="e.g. Cafeteria Lunch, Printing Notes" required />
+            <span class="error-msg" id="expTitleErr">Please enter an expense description.</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expAmount">Amount (Rs.)</label>
+              <input type="number" id="expAmount" min="1" placeholder="e.g. 450" required />
+              <span class="error-msg" id="expAmountErr">Enter a valid amount &gt; 0.</span>
+            </div>
+            <div class="form-group">
+              <label for="expCategory">Category</label>
+              <select id="expCategory">
+                <option value="Food">🍔 Food &amp; Canteen</option>
+                <option value="Transport">🚌 Transport</option>
+                <option value="Books">📚 Books &amp; Printing</option>
+                <option value="Hostel">🏠 Hostel / Utilities</option>
+                <option value="Leisure">🎮 Leisure &amp; Social</option>
+                <option value="Other">📦 Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="expDate">Date</label>
+            <input type="date" id="expDate" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Expense</button>
+        </form>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="card animate-fade-up delay-3">
+        <div class="card-header">
+          <h2 class="card-title">📊 Category Breakdown</h2>
+          <span class="badge badge-primary">Live</span>
+        </div>
+        <div id="categoryBreakdown" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+    </div>
+
+    <!-- Expense History Table -->
+    <section class="card reveal">
+      <div class="card-header" style="flex-wrap:wrap;">
+        <h2 class="card-title">🧾 Expense History</h2>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <select id="filterExpCat" style="width:auto; padding:6px 12px;">
+            <option value="All">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Books">Books</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Leisure">Leisure</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="button" class="btn btn-danger btn-sm" id="clearExpBtn">Clear All</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong>UniLife Companion</strong> — Budget &amp; Expense Module</div>
+      <div class="footer-meta">Data saved automatically in your browser</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Tracker | UniLife Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>UniLife Companion</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="academics.html">CGPA & Marks</a></li>
+          <li><a href="attendance.html" class="active">Attendance</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Inquiry & Submit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container animate-fade-up">
+      <h1>🗓️ Student Attendance Tracker &amp; Eligibility Calculator</h1>
+      <p>Mark classes Present or Absent in one click, track your 75% exam eligibility threshold, and get instant recovery advice.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <!-- Summary KPI Row -->
+    <div class="grid-4 animate-fade-up delay-1" style="margin-bottom: 28px;">
+      <div class="stat-card">
+        <span class="stat-label">Overall Attendance</span>
+        <span class="stat-value" id="overallAttPct">0%</span>
+        <div class="progress-track" style="margin-top: 6px;">
+          <div class="progress-fill" id="overallAttBar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Classes Attended</span>
+        <span class="stat-value" id="totalAttended">0</span>
+        <span class="stat-sub" id="totalConductedSub">Out of 0 conducted</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Eligible Subjects</span>
+        <span class="stat-value" id="eligibleCount">0 / 0</span>
+        <span class="stat-sub">Meeting minimum threshold</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Required Threshold</span>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+          <input type="number" id="minThreshold" min="50" max="95" value="75" style="width: 82px; font-weight: 700;" />
+          <span style="font-weight:700;">%</span>
+        </div>
+        <span class="stat-sub">University exam rule</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items: start; margin-bottom: 28px;">
+      <!-- Add Course Attendance Form -->
+      <div class="card animate-fade-up delay-2">
+        <div class="card-header">
+          <h2 class="card-title">➕ Add Course to Track</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="loadSampleAttBtn">Load Sample</button>
+        </div>
+        <form id="attendanceForm" novalidate>
+          <div class="form-group">
+            <label for="attCourseName">Course Name</label>
+            <input type="text" id="attCourseName" placeholder="e.g. Discrete Structures" required />
+            <span class="error-msg" id="attCourseErr">Please enter a course name.</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="attAttended">Classes Attended</label>
+              <input type="number" id="attAttended" min="0" placeholder="e.g. 18" required />
+            </div>
+            <div class="form-group">
+              <label for="attTotal">Total Classes Held</label>
+              <input type="number" id="attTotal" min="1" placeholder="e.g. 22" required />
+              <span class="error-msg" id="attCountErr">Total must be &ge; attended and &ge; 1.</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Course</button>
+        </form>
+      </div>
+
+      <!-- Quick Predictor / What-If Guide -->
+      <div class="card animate-fade-up delay-3">
+        <div class="card-header">
+          <h2 class="card-title">💡 How Attendance Advisor Works</h2>
+          <span class="badge badge-secondary">Smart Math</span>
+        </div>
+        <ul style="display:flex; flex-direction:column; gap:12px; color: var(--text-muted); font-size:0.94rem;">
+          <li>✅ <strong>Safe Zone (&ge; Threshold):</strong> Calculates how many upcoming classes you can miss while staying above your required percentage.</li>
+          <li>⚠️ <strong>Shortage Zone (&lt; Threshold):</strong> Calculates the exact number of consecutive classes you must attend without skipping to recover eligibility.</li>
+          <li>⚡ <strong>One-Click Updates:</strong> Use <strong>+ Present</strong> or <strong>+ Absent</strong> directly on any course row after each lecture.</li>
+          <li>💾 <strong>Auto-Saved:</strong> All attendance logs are persisted in your browser's <code>localStorage</code> and reflected on the main Dashboard.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Attendance Cards / Table -->
+    <section class="card reveal">
+      <div class="card-header">
+        <h2 class="card-title">📋 Course Attendance Log</h2>
+        <button type="button" class="btn btn-danger btn-sm" id="clearAttBtn">Clear All</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Attended / Total</th>
+              <th>Percentage</th>
+              <th>Status</th>
+              <th>Advisor (75% Rule)</th>
+              <th>Quick Mark</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong>UniLife Companion</strong> — Attendance Tracker Module</div>
+      <div class="footer-meta">Data saved automatically in your browser</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/attendance.js"></script>
+</body>
+</html>

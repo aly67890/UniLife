@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGPA & Marks Recorder | UniLife Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>UniLife Companion</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="academics.html" class="active">CGPA & Marks</a></li>
+          <li><a href="attendance.html">Attendance</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Inquiry & Submit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container animate-fade-up">
+      <h1>📘 CGPA &amp; Subject Marks Recorder</h1>
+      <p>Record your subject marks, automatically compute letter grades &amp; grade points, and calculate Semester GPA &amp; Cumulative CGPA.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <!-- KPI Summary Row -->
+    <div class="grid-4 animate-fade-up delay-1" style="margin-bottom: 28px;">
+      <div class="stat-card">
+        <span class="stat-label">Semester GPA</span>
+        <span class="stat-value" id="semGpa">0.00</span>
+        <div class="progress-track" style="margin-top: 6px;">
+          <div class="progress-fill" id="gpaBar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Cumulative CGPA</span>
+        <span class="stat-value" id="cumCgpa">0.00</span>
+        <span class="stat-sub" id="cgpaStanding">Add subjects below</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Semester Credits</span>
+        <span class="stat-value" id="semCredits">0</span>
+        <span class="stat-sub">Enrolled credit hours</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Average Marks</span>
+        <span class="stat-value" id="avgMarks">0%</span>
+        <span class="stat-sub">Across all subjects</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items: start;">
+      <!-- Add Subject Form -->
+      <div class="card animate-fade-up delay-2">
+        <div class="card-header">
+          <h2 class="card-title">➕ Add Subject Marks</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="loadSampleBtn">Load Sample</button>
+        </div>
+        <form id="subjectForm" novalidate>
+          <div class="form-group">
+            <label for="subName">Subject Name</label>
+            <input type="text" id="subName" placeholder="e.g. Programming Fundamentals" required />
+            <span class="error-msg" id="subNameErr">Please enter a subject name.</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subCredits">Credit Hours (1–4)</label>
+              <select id="subCredits">
+                <option value="4">4 Credits</option>
+                <option value="3" selected>3 Credits</option>
+                <option value="2">2 Credits</option>
+                <option value="1">1 Credit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subMarks">Obtained Marks (0–100)</label>
+              <input type="number" id="subMarks" min="0" max="100" placeholder="e.g. 84" required />
+              <span class="error-msg" id="subMarksErr">Enter valid marks between 0 and 100.</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Subject to Record</button>
+        </form>
+
+        <!-- Previous Semester CGPA Inputs -->
+        <div style="margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+          <h3 style="font-size: 1rem; margin-bottom: 12px;">📈 Previous Semesters (For Cumulative CGPA)</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prevCgpa">Previous CGPA</label>
+              <input type="number" id="prevCgpa" step="0.01" min="0" max="4" placeholder="e.g. 3.50" />
+            </div>
+            <div class="form-group">
+              <label for="prevCredits">Completed Credits</label>
+              <input type="number" id="prevCredits" min="0" max="150" placeholder="e.g. 32" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Scale Reference -->
+      <div class="card animate-fade-up delay-3">
+        <div class="card-header">
+          <h2 class="card-title">📋 Grading Scale Reference</h2>
+          <span class="badge badge-primary">4.00 Scale</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Marks Range</th>
+                <th>Letter Grade</th>
+                <th>Grade Point</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>85 – 100</td><td><strong>A</strong></td><td>4.00</td><td><span class="badge badge-success">Distinction</span></td></tr>
+              <tr><td>80 – 84</td><td><strong>A-</strong></td><td>3.67</td><td><span class="badge badge-success">Excellent</span></td></tr>
+              <tr><td>75 – 79</td><td><strong>B+</strong></td><td>3.33</td><td><span class="badge badge-primary">Very Good</span></td></tr>
+              <tr><td>70 – 74</td><td><strong>B</strong></td><td>3.00</td><td><span class="badge badge-primary">Good</span></td></tr>
+              <tr><td>65 – 69</td><td><strong>B-</strong></td><td>2.67</td><td><span class="badge badge-primary">Above Avg</span></td></tr>
+              <tr><td>60 – 64</td><td><strong>C+</strong></td><td>2.33</td><td><span class="badge badge-warning">Average</span></td></tr>
+              <tr><td>55 – 59</td><td><strong>C</strong></td><td>2.00</td><td><span class="badge badge-warning">Satisfactory</span></td></tr>
+              <tr><td>50 – 54</td><td><strong>D</strong></td><td>1.00</td><td><span class="badge badge-warning">Pass</span></td></tr>
+              <tr><td>&lt; 50</td><td><strong>F</strong></td><td>0.00</td><td><span class="badge badge-danger">Fail</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Records Table -->
+    <section class="card reveal" style="margin-top: 28px;">
+      <div class="card-header">
+        <h2 class="card-title">📚 Recorded Subjects</h2>
+        <button type="button" class="btn btn-danger btn-sm" id="clearSubjectsBtn">Clear All</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Credits</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Grade Point</th>
+              <th>Quality Points</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="subjectsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong>UniLife Companion</strong> — Academics Module</div>
+      <div class="footer-meta">Data saved automatically in your browser</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/academics.js"></script>
+</body>
+</html>

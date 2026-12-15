@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniLife Companion | Student Academic, Finance & Events Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>UniLife Companion</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Dashboard</a></li>
+          <li><a href="academics.html">CGPA & Marks</a></li>
+          <li><a href="attendance.html">Attendance</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Inquiry & Submit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="animate-fade-up">
+          <div class="hero-badge">✨ Your student life, organized</div>
+          <h1>Your All-in-One <span>University Life</span> Companion</h1>
+          <p>
+            Unify your daily student utilities in one clean, responsive browser portal — calculate semester GPA &amp; CGPA, monitor 75% attendance eligibility, manage monthly allowances, and discover campus events.
+          </p>
+          <div class="hero-cta">
+            <a href="academics.html" class="btn btn-primary">Calculate CGPA →</a>
+            <a href="attendance.html" class="btn btn-secondary">Track Attendance</a>
+            <a href="events.html" class="btn btn-secondary">Explore Events</a>
+          </div>
+        </div>
+
+        <!-- Live Snapshot Card -->
+        <aside class="card animate-fade-up delay-2" aria-label="Live Student Snapshot">
+          <div class="card-header">
+            <h2 class="card-title">📊 Live Student Snapshot</h2>
+            <span class="badge badge-primary">Synced</span>
+          </div>
+          <div class="grid-2" style="gap: 14px;">
+            <div class="stat-card">
+              <span class="stat-label">Current GPA</span>
+              <span class="stat-value" id="dashGpa">3.65</span>
+              <span class="stat-sub">Scale 4.00</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Attendance</span>
+              <span class="stat-value" id="dashAttendance">84.0%</span>
+              <span class="stat-sub">Min. 75% req.</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Remaining Budget</span>
+              <span class="stat-value" id="dashBudget" style="font-size:1.4rem;">Rs. 25,000</span>
+              <span class="stat-sub">Monthly Balance</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Campus Events</span>
+              <span class="stat-value" id="dashEvents">6</span>
+              <span class="stat-sub">Upcoming listings</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Modules Section -->
+    <section class="container" style="padding-bottom: 56px;">
+      <div class="card-header reveal">
+        <div>
+          <h2 style="font-size: 1.6rem;">Core Portal Modules</h2>
+          <p style="color: var(--text-muted);">Everything designed for undergraduate productivity with localStorage persistence.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <a href="academics.html" class="card card-hover reveal delay-1">
+          <div class="feature-icon">📘</div>
+          <h3 class="card-title" style="margin-bottom: 8px;">CGPA &amp; Marks Recorder</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">
+            Record subject marks, auto-compute letter grades &amp; grade points, and calculate both Semester GPA and Cumulative CGPA.
+          </p>
+        </a>
+
+        <a href="attendance.html" class="card card-hover reveal delay-2">
+          <div class="feature-icon" style="background: var(--secondary-soft); color: var(--secondary);">🗓️</div>
+          <h3 class="card-title" style="margin-bottom: 8px;">Attendance Tracker</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">
+            Log classes attended/missed with one click, track 75% exam eligibility, and see how many classes you can miss or must attend.
+          </p>
+        </a>
+
+        <a href="budget.html" class="card card-hover reveal delay-3">
+          <div class="feature-icon" style="background: var(--warning-soft); color: var(--warning);">💳</div>
+          <h3 class="card-title" style="margin-bottom: 8px;">Budget &amp; Expense Manager</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">
+            Set your monthly allowance, log categorized expenses, and monitor spending velocity with visual category breakdowns.
+          </p>
+        </a>
+
+        <a href="events.html" class="card card-hover reveal delay-1">
+          <div class="feature-icon">🎉</div>
+          <h3 class="card-title" style="margin-bottom: 8px;">Live Event Directory</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">
+            Browse campus technical workshops, seminars, and cultural/sports events with instant search, category filters, and RSVP.
+          </p>
+        </a>
+
+        <a href="contact.html" class="card card-hover reveal delay-2">
+          <div class="feature-icon" style="background: var(--success-soft); color: var(--success);">✉️</div>
+          <h3 class="card-title" style="margin-bottom: 8px;">Inquiry &amp; Event Submission</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">
+            Validated student inquiry form and live event submission portal that publishes new events directly into the directory.
+          </p>
+        </a>
+
+        <div class="card card-hover reveal delay-3">
+          <div class="feature-icon">🌗</div>
+          <h3 class="card-title" style="margin-bottom: 8px;">Persistent Dark/Light Mode</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">
+            Switch themes anytime from the top bar. Your theme preference and all academic, attendance, and budget data stay saved locally.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>UniLife Companion</strong> — All-in-One Student Academic, Finance &amp; Events Web Portal
+      </div>
+      <div class="footer-meta">
+        Simple tools for everyday student life
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

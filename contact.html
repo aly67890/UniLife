@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Inquiry & Event Submission | UniLife Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>UniLife Companion</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="academics.html">CGPA & Marks</a></li>
+          <li><a href="attendance.html">Attendance</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html" class="active">Inquiry & Submit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container animate-fade-up">
+      <h1>✉️ Student Inquiry &amp; Event Submission</h1>
+      <p>Send academic or portal inquiries, or submit a new campus event directly into the Live Event Directory.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <div class="grid-2" style="align-items: start;">
+      <!-- Validated Student Inquiry Form -->
+      <section class="card animate-fade-up delay-1">
+        <div class="card-header">
+          <h2 class="card-title">💬 Student Inquiry Form</h2>
+          <span class="badge badge-primary">Validated</span>
+        </div>
+        <form id="inquiryForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inqName">Full Name</label>
+              <input type="text" id="inqName" placeholder="e.g. Ahmed Khan" required />
+              <span class="error-msg" id="inqNameErr">Enter at least 3 characters.</span>
+            </div>
+            <div class="form-group">
+              <label for="inqRoll">Roll / Student ID</label>
+              <input type="text" id="inqRoll" placeholder="e.g. 1234567" required />
+              <span class="error-msg" id="inqRollErr">Enter a valid 5–9 digit student ID.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inqEmail">University Email</label>
+            <input type="email" id="inqEmail" placeholder="e.g. student@university.edu.pk" required />
+            <span class="error-msg" id="inqEmailErr">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="inqTopic">Inquiry Category</label>
+            <select id="inqTopic">
+              <option value="Academics">Academics / CGPA Query</option>
+              <option value="Attendance">Attendance Policy</option>
+              <option value="Events">Club &amp; Event Support</option>
+              <option value="Feedback">Portal Feedback</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inqMessage">Message (min 15 characters)</label>
+            <textarea id="inqMessage" rows="4" placeholder="Write your question or feedback..." required></textarea>
+            <span class="error-msg" id="inqMsgErr">Message must be at least 15 characters long.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+        </form>
+        <div id="inqSuccessBox" style="display:none; margin-top:16px; padding:14px; border-radius:var(--radius-sm); background:var(--success-soft); color:var(--success); font-weight:600;">
+          ✅ Your inquiry has been validated and logged!
+        </div>
+      </section>
+
+      <!-- Validated Event Submission Form -->
+      <section class="card animate-fade-up delay-2" id="submit-event">
+        <div class="card-header">
+          <h2 class="card-title">📣 Submit a Campus Event</h2>
+          <span class="badge badge-secondary">Publishes Live</span>
+        </div>
+        <form id="eventSubmitForm" novalidate>
+          <div class="form-group">
+            <label for="evTitle">Event Title</label>
+            <input type="text" id="evTitle" placeholder="e.g. Python & Data Science Workshop" required />
+            <span class="error-msg" id="evTitleErr">Please enter an event title.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="evCategory">Category</label>
+              <select id="evCategory">
+                <option value="Technical">Technical</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Sports">Sports</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="evDate">Event Date</label>
+              <input type="date" id="evDate" required />
+              <span class="error-msg" id="evDateErr">Please select a valid date.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="evTime">Time</label>
+              <input type="text" id="evTime" placeholder="e.g. 02:00 PM" required />
+              <span class="error-msg" id="evTimeErr">Enter event time.</span>
+            </div>
+            <div class="form-group">
+              <label for="evVenue">Venue</label>
+              <input type="text" id="evVenue" placeholder="e.g. Auditorium B" required />
+              <span class="error-msg" id="evVenueErr">Enter event venue.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="evOrganizer">Organizing Club / Department</label>
+            <input type="text" id="evOrganizer" placeholder="e.g. CS Society" required />
+            <span class="error-msg" id="evOrgErr">Enter organizer name.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="evDesc">Short Description</label>
+            <textarea id="evDesc" rows="3" placeholder="Describe what students will learn or experience..." required></textarea>
+            <span class="error-msg" id="evDescErr">Description must be at least 10 characters.</span>
+          </div>
+
+          <button type="submit" class="btn btn-success" style="width: 100%;">Publish Event to Directory</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong>UniLife Companion</strong> — Inquiry &amp; Event Submission</div>
+      <div class="footer-meta">Form validation + data saved in your browser</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
